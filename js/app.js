@@ -642,18 +642,16 @@ $("button.chat-button").on("click", function () {
       return;
     }
 
-    // No → redirect to same Everflow offer URL used after phone click
+    // No → hop via plancompared/fe (same destination path as post-call redirect)
     $("#msg_no_insurance").removeClass("hidden");
     payUrl.searchParams.delete("qualified");
     payUrl.searchParams.set("qualified", "no");
     window.history.replaceState({}, "", payUrl);
     scrollToBottom();
 
-    var redirectTo =
-      typeof buildPostCallRedirectUrl === "function"
-        ? buildPostCallRedirectUrl()
-        : "https://www.qtf3vzawnz.com/NX2GBD/ZZ783F/";
-    window.location.href = redirectTo;
+    var q = window.location.search || "";
+    window.location.href =
+      "https://plancompared.com/fe" + (q || "");
   }
 });
 
